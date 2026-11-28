@@ -1197,12 +1197,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Al caricamento, riapre automaticamente l'ultima sezione visitata
+  // Ripristina subito la sezione attiva e l'altezza dello scroll senza flash
   const savedSection = sessionStorage.getItem('hc_active_section');
+  const savedScroll = parseInt(sessionStorage.getItem('hc_scroll_y') || '0', 10);
+
   if (savedSection && savedSection !== 'btnProgramma') {
     const targetBtn = document.getElementById(savedSection);
-    if (targetBtn) {
-      setTimeout(() => targetBtn.click(), 50);
-    }
+    if (targetBtn) targetBtn.click();
   }
+
+  if (savedScroll > 0) {
+    window.scrollTo({ top: savedScroll, behavior: 'instant' });
+  }
+
+  document.documentElement.style.visibility = 'visible';
 });
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('beforeunload', () => {
+  sessionStorage.setItem('hc_scroll_y', window.scrollY);
+});
+
+
