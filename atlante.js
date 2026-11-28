@@ -3749,19 +3749,25 @@ function applyNationFilters() {
       });
     }
 
-    function showIntroHome() {
+    function showIntroHome(triggerBtn) {
       currentContinentFilter = null;
       currentAmericasSubFilter = 'all';
 
       document.getElementById('nationDetailView').style.display = 'none';
       document.getElementById('homeNationView').style.display = 'block';
+
       document.querySelectorAll('.continent-btn').forEach(btn => btn.classList.remove('active'));
+      const homeBtn = triggerBtn || document.querySelector('#continentsBar .continent-btn');
+      if (homeBtn) homeBtn.classList.add('active');
 
       document.querySelectorAll('.mode-switch-btn').forEach(btn => btn.classList.remove('active'));
       const btnWorld = document.getElementById('btnModeWorld');
       if (btnWorld) btnWorld.classList.add('active');
+
       const continentsBar = document.getElementById('continentsBar');
-      if (continentsBar) continentsBar.style.display = '';
+      if (continentsBar) continentsBar.style.display = 'flex';
+      const explorerToolbar = document.getElementById('explorerToolbar');
+      if (explorerToolbar) explorerToolbar.style.display = 'flex';
       const currScreen = document.getElementById('currenciesScreen');
       if (currScreen) currScreen.style.display = 'none';
 
@@ -3769,8 +3775,13 @@ function applyNationFilters() {
       if (subbar) subbar.classList.remove('show');
       const antarcticaBox = document.getElementById('antarcticaBox');
       if (antarcticaBox) antarcticaBox.style.display = 'none';
+
       document.getElementById('nationsGrid').style.display = 'none';
       document.getElementById('introExplorerBox').style.display = 'block';
+
+      if (typeof populateSubareaSelect === 'function') {
+        populateSubareaSelect(nationsData);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
