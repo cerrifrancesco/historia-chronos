@@ -5,6 +5,15 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>Historia Chronos | Hub Digitale di Storia Universale</title>
+    <script>
+  const sec = sessionStorage.getItem('hc_active_section');
+  if (sec && sec !== 'btnProgramma') {
+    document.documentElement.classList.add('hc-restoring');
+  }
+</script>
+<style>
+  html.hc-restoring body { opacity: 0 !important; }
+</style>
 <!-- Google Fonts & Leaflet CSS -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
