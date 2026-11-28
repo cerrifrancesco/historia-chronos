@@ -1182,8 +1182,19 @@ if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-window.addEventListener('load', () => {
+function forceResetToHome() {
   sessionStorage.removeItem('hc_active_section');
   sessionStorage.removeItem('hc_scroll_y');
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+window.addEventListener('DOMContentLoaded', forceResetToHome);
+window.addEventListener('load', () => {
+  forceResetToHome();
+  setTimeout(forceResetToHome, 50);
 });
