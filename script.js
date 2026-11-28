@@ -1221,4 +1221,10 @@ window.addEventListener('beforeunload', () => {
   sessionStorage.setItem('hc_scroll_y', window.scrollY);
 });
 
-
+  // Se clicchi "Home" in alto o il logo per tornare alla schermata iniziale, resetta la sezione salvata
+  document.querySelectorAll('a[href="#hero"], .brand-logo').forEach(el => {
+    el.addEventListener('click', () => {
+      sessionStorage.removeItem('hc_active_section');
+      sessionStorage.removeItem('hc_scroll_y');
+    });
+  });
