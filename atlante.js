@@ -4238,31 +4238,59 @@ function applyNationFilters() {
     }
 function switchAppMode(mode, triggerBtn) {
   document.querySelectorAll('.mode-switch-btn').forEach(btn => btn.classList.remove('active'));
-  if (triggerBtn) triggerBtn.classList.add('active');
+  const activeBtn = triggerBtn || (mode === 'world'
+    ? document.getElementById('btnModeWorld')
+    : document.getElementById('btnModeCurrency'));
+  if (activeBtn) activeBtn.classList.add('active');
 
   document.getElementById('nationDetailView').style.display = 'none';
   document.getElementById('homeNationView').style.display = 'block';
 
+  const continentsBar = document.getElementById('continentsBar');
+  const explorerToolbar = document.getElementById('explorerToolbar');
+  const subbar = document.getElementById('americasSubbar');
+  const introBox = document.getElementById('introExplorerBox');
+  const antarcticaBox = document.getElementById('antarcticaBox');
+  const grid = document.getElementById('nationsGrid');
+  const currScreen = document.getElementById('currenciesScreen');
+
   if (mode === 'currency') {
-    document.getElementById('continentsBar').style.display = 'none';
-    document.getElementById('americasSubbar').classList.remove('show');
-    document.getElementById('explorerToolbar').style.display = 'none';
-    document.getElementById('introExplorerBox').style.display = 'none';
-    document.getElementById('nationsGrid').style.display = 'none';
-    document.getElementById('antarcticaBox').style.display = 'none';
-    document.getElementById('currenciesScreen').style.display = 'block';
+    if (continentsBar) continentsBar.style.display = 'none';
+    if (explorerToolbar) explorerToolbar.style.display = 'none';
+    if (subbar) subbar.classList.remove('show');
+    if (introBox) introBox.style.display = 'none';
+    if (antarcticaBox) antarcticaBox.style.display = 'none';
+    if (grid) grid.style.display = 'none';
+    if (currScreen) currScreen.style.display = 'block';
 
     if (!currenciesMapInitialized) {
       initCurrenciesWorldMap();
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
-    document.getElementById('continentsBar').style.display = 'flex';
-    document.getElementById('explorerToolbar').style.display = '';
-    document.getElementById('currenciesScreen').style.display = 'none';
-    showIntroHome(document.querySelector('#continentsBar .continent-btn'));
+    if (currScreen) currScreen.style.display = 'none';
+    if (continentsBar) continentsBar.style.display = 'flex';
+    if (explorerToolbar) explorerToolbar.style.display = 'flex';
+
+    if (currentContinentFilter === null) {
+      if (introBox) introBox.style.display = 'block';
+      if (antarcticaBox) antarcticaBox.style.display = 'none';
+      if (grid) grid.style.display = 'none';
+    } else if (currentContinentFilter === 'Antartide') {
+      if (introBox) introBox.style.display = 'none';
+      if (grid) grid.style.display = 'none';
+      if (antarcticaBox) antarcticaBox.style.display = 'block';
+    } else {
+      if (introBox) introBox.style.display = 'none';
+      if (antarcticaBox) antarcticaBox.style.display = 'none';
+      if (grid) grid.style.display = 'grid';
+      if (currentContinentFilter === 'Americhe' && subbar) subbar.classList.add('show');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   showIntroHome(document.querySelector('#continentsBar .continent-btn'));
 });
+
