@@ -5,10 +5,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>Historia Chronos | Hub Digitale di Storia Universale</title>
-    <script>
+<script>
   const sec = sessionStorage.getItem('hc_active_section');
   if (sec && sec !== 'btnProgramma') {
     document.documentElement.classList.add('hc-restoring');
+    setTimeout(() => document.documentElement.classList.remove('hc-restoring'), 250);
   }
 </script>
 <style>
