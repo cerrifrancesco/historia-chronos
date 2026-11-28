@@ -286,7 +286,6 @@ function initSmartBackNavigation() {
     }
   });
 }
-
 const quizDatabase = {
   'q1-1': { correctOpt: 'B', explanation: 'Con la stanzialità l\'uomo fonda i primi villaggi stabili per curare i campi e gli allevamenti.' },
   'q1-2': { correctOpt: 'B', explanation: 'Mesopotamia in greco significa proprio "terra tra due fiumi" (Tigri ed Eufrate).' },
@@ -456,6 +455,7 @@ function resetQuiz(containerId, lezioneNum, btnElement) {
   const resetBtn = document.getElementById(resetBtnId) || container.querySelector('button[onclick*="resetQuiz"]');
   if (resetBtn) resetBtn.style.display = 'none';
 }
+
 function switchEpoca(epoca, btn) {
   if (!['antica', 'medievale', 'moderna', 'contemporanea'].includes(epoca)) {
     epoca = 'antica';
@@ -600,7 +600,6 @@ function closeAllDropdowns() {
 function ensureEconomiaSubViewBackBtn(targetEl, viewId) {
   if (!targetEl || viewId === 'view-home') return;
 
-  // Controlla se è una sotto-vista dell'area Economia
   const isEconomiaSubView =
     /^view-fase\d+$/i.test(viewId) ||
     /^view-lezione-1-\d+/i.test(viewId) ||
@@ -608,7 +607,6 @@ function ensureEconomiaSubViewBackBtn(targetEl, viewId) {
 
   if (!isEconomiaSubView) return;
 
-  // Evita duplicati se la barra esiste già
   if (targetEl.querySelector('.auto-economia-topbar')) return;
 
   let badgeLabel = 'Macroarea Economia';
@@ -625,7 +623,6 @@ function ensureEconomiaSubViewBackBtn(targetEl, viewId) {
 
   const innerContainer = targetEl.firstElementChild || targetEl;
 
-  // Barra superiore con linea divisoria gialla/oro come nelle altre macroaree
   const topBar = document.createElement('div');
   topBar.className = 'auto-economia-topbar';
   topBar.style.cssText =
@@ -691,7 +688,6 @@ function showHome() {
   } catch (_) {}
   showView('view-home');
 }
-
 // === CHRONOS AI TUTOR ===
 const CHRONOS_AI_WORKER_URL = "https://chronos-ai-worker.cerrifrancesco85.workers.dev";
 let chronosChatHistory = [];
@@ -893,7 +889,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initChronosFullModal();
   initSelectionGlossaryPopup();
 
-  // Apertura automatica epoca o lezione da query string, oppure ripristino vista salvata al refresh
+  // Apertura automatica epoca o lezione SOLO se arrivati da una lezione tramite query string
   const params = new URLSearchParams(window.location.search);
   const lezioneParam = params.get("lezione");
   const epocaParam = params.get("epoca");
@@ -912,21 +908,8 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       switchEpoca(epocaParam);
     }, 100);
-  } else if (!window.location.pathname.includes('/lezioni/') && !document.querySelector('.lezione-content-pane')) {
-    try {
-      const savedView = sessionStorage.getItem('chronos_active_view');
-      const savedEpoca = sessionStorage.getItem('chronos_return_epoca');
-
-      if (savedView === 'viewProgramma' && savedEpoca && ['antica', 'medievale', 'moderna', 'contemporanea'].includes(savedEpoca)) {
-        setTimeout(() => switchEpoca(savedEpoca), 100);
-      } else if (savedView && savedView !== 'viewProgramma' && document.getElementById(savedView)) {
-        setTimeout(() => showView(savedView), 100);
-      } else {
-        syncContentViews();
-      }
-    } catch (_) {
-      syncContentViews();
-    }
+  } else {
+    syncContentViews();
   }
 });
 
@@ -1177,17 +1160,28 @@ async function handleChatSubmit(event, fromModal = false) {
     }
   }
 }
-// Ad ogni ricaricamento, il sito riparte sempre pulito dall'inizio (Home)
+
+// === RESET COMPLETO ALLA HOME AD OGNI RICARICAMENTO ===
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
 function forceResetToHome() {
-  sessionStorage.removeItem('hc_active_section');
-  sessionStorage.removeItem('hc_scroll_y');
+  try {
+    sessionStorage.removeItem('hc_active_section');
+    sessionStorage.removeItem('hc_scroll_y');
+    sessionStorage.removeItem('chronos_active_view');
+    sessionStorage.removeItem('chronos_return_epoca');
+  } catch (_) {}
+
+  if (typeof exitMegaAreaFocusMode === 'function') {
+    exitMegaAreaFocusMode();
+  }
+
   if (window.location.hash) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
+
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
