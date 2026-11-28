@@ -1177,46 +1177,13 @@ async function handleChatSubmit(event, fromModal = false) {
     }
   }
 }
-// Mantiene la sezione attiva al ricaricamento della pagina (senza mai oscurare lo schermo)
+// Ad ogni ricaricamento, il sito riparte sempre pulito dall'inizio (Home)
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-window.addEventListener('beforeunload', () => {
-  sessionStorage.setItem('hc_scroll_y', window.scrollY);
+window.addEventListener('load', () => {
+  sessionStorage.removeItem('hc_active_section');
+  sessionStorage.removeItem('hc_scroll_y');
+  window.scrollTo(0, 0);
 });
-
-document.addEventListener('DOMContentLoaded', () => {
-  const pathButtons = ['btnProgramma', 'btnMegaAree', 'btnAtlante'];
-
-  pathButtons.forEach(id => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener('click', () => {
-        sessionStorage.setItem('hc_active_section', id);
-      });
-    }
-  });
-
-  // Se clicchi "Home" in alto o il logo per tornare alla schermata iniziale, resetta la sezione salvata
-  document.querySelectorAll('a[href="#hero"], .brand-logo').forEach(el => {
-    el.addEventListener('click', () => {
-      sessionStorage.removeItem('hc_active_section');
-      sessionStorage.removeItem('hc_scroll_y');
-    });
-  });
-
-  // Ripristina la sezione e lo scroll
-  const savedSection = sessionStorage.getItem('hc_active_section');
-  const savedScroll = parseInt(sessionStorage.getItem('hc_scroll_y') || '0', 10);
-
-  if (savedSection && savedSection !== 'btnProgramma') {
-    const targetBtn = document.getElementById(savedSection);
-    if (targetBtn) targetBtn.click();
-  }
-
-  if (savedScroll > 0) {
-    window.scrollTo({ top: savedScroll, behavior: 'instant' });
-  }
-});
-
