@@ -259,8 +259,8 @@ h1, h2, h3, .brand-text, .box-title { font-family: 'Cinzel', serif; }
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: -15px;
-  margin-bottom: 25px;
+  margin-top: 8px;
+  margin-bottom: 28px;
 }
 .americas-subbar.show {
   display: flex;
