@@ -1179,7 +1179,7 @@ async function handleChatSubmit(event, fromModal = false) {
 }
 // Mantiene la sezione attiva anche dopo il ricaricamento della pagina
 document.addEventListener('DOMContentLoaded', () => {
-  const pathButtons = ['btnProgramma', 'btnMacroAree', 'btnAtlante'];
+  const pathButtons = ['btnProgramma', 'btnMegaAree', 'btnAtlante'];
 
   pathButtons.forEach(id => {
     const btn = document.getElementById(id);
@@ -1191,7 +1191,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Se clicchi "Home" in alto o il logo per tornare alla schermata iniziale, resetta la sezione salvata
-  document.querySelectorAll('a[href="#"], .brand-logo').forEach(el => {
+  document.querySelectorAll('a[href="#hero"], .brand-logo').forEach(el => {
     el.addEventListener('click', () => {
       sessionStorage.removeItem('hc_active_section');
     });
@@ -1199,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Al caricamento, riapre automaticamente l'ultima sezione visitata
   const savedSection = sessionStorage.getItem('hc_active_section');
-  if (savedSection) {
+  if (savedSection && savedSection !== 'btnProgramma') {
     const targetBtn = document.getElementById(savedSection);
     if (targetBtn) {
       setTimeout(() => targetBtn.click(), 50);
