@@ -9770,15 +9770,17 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
       </div>
 
       <!-- Filtri per Continente -->
-      <div class="continents-bar" id="continentsBar">
-        <button class="continent-btn" onclick="filterContinent('all', this)">Tutti i Continenti</button>
-        <button class="continent-btn" onclick="filterContinent('Europa', this)">Europa</button>
-        <button class="continent-btn" onclick="filterContinent('Asia', this)">Asia</button>
-        <button class="continent-btn" onclick="filterContinent('Americhe', this)">Americhe</button>
-        <button class="continent-btn" onclick="filterContinent('Africa', this)">Africa</button>
-        <button class="continent-btn" onclick="filterContinent('Oceania', this)">Oceania</button>
-        <button class="continent-btn" onclick="filterContinent('Antartide', this)">Antartide</button>
+      <div class="continent-filters" id="continentsBar" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;">
+          <button class="continent-btn active" id="btnHomeExplorer" onclick="showIntroHome(this)">Home</button>
+          <button class="continent-btn" id="btnAllContinents" onclick="filterContinent('all', this)">Tutti i Continenti</button>
+          <button class="continent-btn" onclick="filterContinent('Europa', this)">Europa</button>
+          <button class="continent-btn" onclick="filterContinent('Asia', this)">Asia</button>
+          <button class="continent-btn" onclick="filterContinent('Americhe', this)">Americhe</button>
+          <button class="continent-btn" onclick="filterContinent('Africa', this)">Africa</button>
+          <button class="continent-btn" onclick="filterContinent('Oceania', this)">Oceania</button>
+          <button class="continent-btn" onclick="filterContinent('Antartide', this)">Antartide</button>
       </div>
+
 
       <!-- Sotto-filtri visibili solo quando si seleziona Americhe -->
       <div class="americas-subbar" id="americasSubbar">
