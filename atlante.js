@@ -3782,7 +3782,7 @@ function applyNationFilters() {
       if (typeof populateSubareaSelect === 'function') {
         populateSubareaSelect(nationsData);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    
     }
 
     function filterContinent(continent, triggerBtn) {
