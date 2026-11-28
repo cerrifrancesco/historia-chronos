@@ -1210,7 +1210,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: savedScroll, behavior: 'instant' });
   }
 
-  document.documentElement.style.visibility = 'visible';
+document.documentElement.classList.remove('hc-restoring');
 });
 
 if ('scrollRestoration' in history) {
