@@ -10311,6 +10311,31 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
       gap: 1.5rem;
     }
   }
+
+  @media (min-width: 769px) {
+    .hc-footer-col {
+      position: relative;
+    }
+
+    .hc-footer-col:not(:last-child) {
+      padding-right: 2rem;
+    }
+
+    .hc-footer-col:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      right: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(226, 184, 87, 0.25),
+        transparent
+      );
+    }
+  }
 </style>
 
 <script>
@@ -10342,30 +10367,6 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
       closeMetodoModal();
     }
   });
-    @media (min-width: 769px) {
-  .hc-footer-col {
-    position: relative;
-  }
-
-  .hc-footer-col:not(:last-child) {
-    padding-right: 2rem;
-  }
-
-  .hc-footer-col:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 12%;
-    bottom: 12%;
-    right: 0;
-    width: 1px;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgba(226, 184, 87, 0.25),
-      transparent
-    );
-  }
-}
 </script>
 </body>
 </html>
