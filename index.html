@@ -10073,6 +10073,7 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
       <h4>Progetto</h4>
       <ul>
         <li><button type="button" class="hc-link-btn" onclick="openMetodoModal()">Fonti e Metodo</button></li>
+        <li><button type="button" class="hc-link-btn" onclick="openPercheModal()">Perché questo sito</button></li>
         <li><span class="hc-muted">Uso didattico e divulgativo</span></li>
       </ul>
     </div>
@@ -10111,6 +10112,32 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
 
       <p class="hc-modal-note">
         <em>Nota: per ragioni di chiarezza didattica, le spiegazioni privilegiano la visione d’insieme e la sintesi rispetto al dibattito storiografico specialistico.</em>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POP-UP PERCHÉ HO FATTO QUESTO SITO ==================== -->
+<div id="hc-perche-modal" class="hc-modal-overlay" onclick="closePercheModalOutside(event)">
+  <div class="hc-modal-box" role="dialog" aria-modal="true" aria-labelledby="hc-perche-title">
+    <div class="hc-modal-header">
+      <h3 id="hc-perche-title">💡 Perché ho fatto Historia Chronos</h3>
+      <button type="button" class="hc-modal-close" onclick="closePercheModal()" aria-label="Chiudi">&times;</button>
+    </div>
+
+    <div class="hc-modal-body">
+      <p>
+        Ho scelto di fare questo sito per dare a tutti una mano: prima di tutto a chi va a scuola o sta studiando, così può provare a capire un argomento di storia in un modo diverso dal solito, magari leggendo con calma o ascoltando anche un podcast.
+      </p>
+
+      <h4>Un ponte anche per gli adulti</h4>
+      <p>
+        Non l’ho pensato solo per chi studia oggi, ma anche per ricordarci certe pagine di storia. Magari leggi poche righe e ti viene in mente qualcosa di tuo — quello che avevi fatto 20, 30 o 50 anni fa, o quando studiavi certi argomenti insieme agli amici — e ti tornano su dei ricordi.
+      </p>
+
+      <h4>La parte sulle monete del mondo</h4>
+      <p>
+        C’è anche la sezione sulle monete del mondo, che nasce soprattutto da una mia passione personale. È interessante perché tocca Paesi e nazioni diverse, ti fa curiosare su tutto il mondo e ti permette anche di andare a vedere nel dettaglio una nazione specifica quando ti va di approfondire.
       </p>
     </div>
   </div>
@@ -10362,9 +10389,26 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
     }
   }
 
+  function openPercheModal() {
+    document.getElementById('hc-perche-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePercheModal() {
+    document.getElementById('hc-perche-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closePercheModalOutside(event) {
+    if (event.target.id === 'hc-perche-modal') {
+      closePercheModal();
+    }
+  }
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       closeMetodoModal();
+      closePercheModal();
     }
   });
 </script>
