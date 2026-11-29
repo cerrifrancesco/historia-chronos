@@ -84,6 +84,7 @@
 </div>
 </div>
 </section>
+    
 <!-- MAIN CONTAINER -->
 <main class="main-container" id="percorsi">
 <!-- VIEW 1: PROGRAMMA SCOLASTICO -->
@@ -10047,6 +10048,300 @@ Hai presente quando ascolti un dibattito economico o leggi un articolo di giorna
     }
   });
     
+</script>
+    <!-- ==================== FOOTER HISTORIA CHRONOS ==================== -->
+<footer class="hc-footer">
+  <div class="hc-footer-container">
+    <div class="hc-footer-col">
+      <div class="hc-footer-brand">🏛️ Historia Chronos</div>
+      <p class="hc-footer-desc">
+        Piattaforma multimediale di storia universale: lezioni strutturate, percorsi tematici, mappe interattive e test di verifica.
+      </p>
+    </div>
+
+    <div class="hc-footer-col">
+      <h4>Esplora</h4>
+      <ul>
+        <li><a href="#percorsi" onclick="vaiAView('btnProgramma')">Programma Scolastico</a></li>
+        <li><a href="#percorsi" onclick="vaiAView('btnMegaAree')">Mega Aree Tematiche</a></li>
+        <li><a href="#percorsi" onclick="vaiAView('btnAtlante')">Atlante &amp; Monete</a></li>
+        <li><a href="mappe-storiche.html">Mappe Storiche</a></li>
+      </ul>
+    </div>
+
+    <div class="hc-footer-col">
+      <h4>Progetto</h4>
+      <ul>
+        <li><button type="button" class="hc-link-btn" onclick="openMetodoModal()">Fonti e Metodo</button></li>
+        <li><span class="hc-muted">Uso didattico e divulgativo</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hc-footer-bottom">
+    <span>© 2026 Historia Chronos — Progetto educativo indipendente</span>
+    <button type="button" class="hc-link-btn-small" onclick="openMetodoModal()">Nota sulle fonti</button>
+  </div>
+</footer>
+
+<!-- ==================== POP-UP (MODALE) FONTI E METODO ==================== -->
+<div id="hc-metodo-modal" class="hc-modal-overlay" onclick="closeMetodoModalOutside(event)">
+  <div class="hc-modal-box" role="dialog" aria-modal="true" aria-labelledby="hc-modal-title">
+    <div class="hc-modal-header">
+      <h3 id="hc-modal-title">📚 Fonti e Metodo Didattico</h3>
+      <button type="button" class="hc-modal-close" onclick="closeMetodoModal()" aria-label="Chiudi">&times;</button>
+    </div>
+
+    <div class="hc-modal-body">
+      <p>
+        <strong>Historia Chronos</strong> è un progetto educativo e divulgativo indipendente, creato con l’obiettivo di rendere lo studio della storia più chiaro, visivo e interattivo.
+      </p>
+
+      <h4>Come nascono i contenuti</h4>
+      <p>
+        I testi delle lezioni, dei dossier tematici e dei quiz sono <strong>rielaborazioni originali</strong> strutturate per facilitare la comprensione dei grandi processi storici, i collegamenti tra epoche e il ripasso.
+      </p>
+
+      <h4>Riferimenti consultati</h4>
+      <ul>
+        <li><strong>Opere enciclopediche:</strong> voci storiche e biografiche tratte da enciclopedie di riferimento (in particolare l’<em>Enciclopedia Treccani</em>).</li>
+        <li><strong>Manualistica storica:</strong> programmi e manuali di storia generale utilizzati per l’impostazione cronologica e concettuale.</li>
+        <li><strong>Cartografia storica:</strong> atlanti storici e dati geografici di pubblico dominio per la ricostruzione delle mappe.</li>
+      </ul>
+
+      <p class="hc-modal-note">
+        <em>Nota: per ragioni di chiarezza didattica, le spiegazioni privilegiano la visione d’insieme e la sintesi rispetto al dibattito storiografico specialistico.</em>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hc-footer {
+    background: #0b0f19;
+    color: #cbd5e1;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 2.5rem 1.25rem 1.5rem;
+    margin-top: 4rem;
+    font-family: inherit;
+  }
+
+  .hc-footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .hc-footer-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.6rem;
+  }
+
+  .hc-footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 420px;
+  }
+
+  .hc-footer-col h4 {
+    color: #e2b857;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.75rem;
+  }
+
+  .hc-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hc-footer-col li {
+    margin-bottom: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .hc-footer-col a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hc-footer-col a:hover {
+    color: #e2b857;
+  }
+
+  .hc-muted {
+    color: #64748b;
+  }
+
+  .hc-link-btn,
+  .hc-link-btn-small {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #cbd5e1;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+
+  .hc-link-btn:hover,
+  .hc-link-btn-small:hover {
+    color: #e2b857;
+  }
+
+  .hc-footer-bottom {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: #64748b;
+  }
+
+  .hc-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .hc-modal-overlay.active {
+    display: flex;
+  }
+
+  .hc-modal-box {
+    background: #111827;
+    color: #e2e8f0;
+    border: 1px solid rgba(226, 184, 87, 0.35);
+    border-radius: 14px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .hc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .hc-modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #f8fafc;
+  }
+
+  .hc-modal-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .hc-modal-close:hover {
+    color: #e2b857;
+  }
+
+  .hc-modal-body p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0 0 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .hc-modal-body h4 {
+    font-size: 0.95rem;
+    color: #e2b857;
+    margin: 1.1rem 0 0.45rem;
+  }
+
+  .hc-modal-body ul {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .hc-modal-body li {
+    margin-bottom: 0.4rem;
+  }
+
+  .hc-modal-note {
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid #e2b857;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem !important;
+    color: #94a3b8 !important;
+  }
+
+  @media (max-width: 768px) {
+    .hc-footer-container {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  function vaiAView(btnId) {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      btn.click();
+    }
+  }
+
+  function openMetodoModal() {
+    document.getElementById('hc-metodo-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMetodoModal() {
+    document.getElementById('hc-metodo-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeMetodoModalOutside(event) {
+    if (event.target.id === 'hc-metodo-modal') {
+      closeMetodoModal();
+    }
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeMetodoModal();
+    }
+  });
 </script>
 </body>
 </html>
