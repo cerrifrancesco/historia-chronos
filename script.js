@@ -74,6 +74,9 @@ function exitMegaAreaFocusMode() {
     el.classList.add('hidden');
     el.classList.remove('flex');
   });
+
+  const loadErr = document.getElementById('megaAreaLoadError');
+  if (loadErr) loadErr.remove();
 }
 
 function returnToMegaAreeHub() {
@@ -129,8 +132,10 @@ function initNavigation() {
 function initPathwaySwitcher() {
   const btnMegaAree = document.getElementById('btnMegaAree');
   const btnProgramma = document.getElementById('btnProgramma');
+  const btnAtlante = document.getElementById('btnAtlante');
   const viewMegaAree = document.getElementById('viewMegaAree');
   const viewProgramma = document.getElementById('viewProgramma');
+  const viewAtlante = document.getElementById('viewAtlante');
   const navMappe = document.getElementById('navMappeStoriche');
   const mobileNavMappe = document.getElementById('mobileNavMappeStoriche');
 
@@ -141,81 +146,80 @@ function initPathwaySwitcher() {
     if (mobileNavMappe) mobileNavMappe.style.display = isProgrammaActive ? '' : 'none';
   }
 
-  function activateMegaAree() {
-    if (!btnMegaAree || !btnProgramma || !viewMegaAree || !viewProgramma) return;
-    const btnAtlante = document.getElementById('btnAtlante');
-    const viewAtlante = document.getElementById('viewAtlante');
-
+  function setActivePathway(target) {
     exitMegaAreaFocusMode();
 
+    const views = {
+      programma: { btn: btnProgramma, el: viewProgramma, storage: 'viewProgramma' },
+      mega: { btn: btnMegaAree, el: viewMegaAree, storage: 'viewMegaAree' },
+      atlante: { btn: btnAtlante, el: viewAtlante, storage: 'viewAtlante' }
+    };
+
+    const chosen = views[target];
+    if (!chosen || !chosen.el) return;
+
+    Object.entries(views).forEach(([key, item]) => {
+      const isActive = key === target;
+      if (item.btn) item.btn.classList.toggle('active', isActive);
+      if (item.el) {
+        item.el.classList.toggle('active', isActive);
+        item.el.classList.toggle('hidden', !isActive);
+        if (key === 'atlante') {
+          item.el.style.display = isActive ? 'block' : 'none';
+        }
+      }
+    });
+
     try {
-      sessionStorage.removeItem('chronos_return_epoca');
-      sessionStorage.setItem('chronos_active_view', 'viewMegaAree');
+      if (target === 'mega' || target === 'atlante') {
+        sessionStorage.removeItem('chronos_return_epoca');
+      }
+      sessionStorage.setItem('chronos_active_view', chosen.storage);
     } catch (_) {}
-
-    btnMegaAree.classList.add('active');
-    btnProgramma.classList.remove('active');
-    if (btnAtlante) btnAtlante.classList.remove('active');
-
-    viewProgramma.classList.remove('active');
-    viewProgramma.classList.add('hidden');
-    if (viewAtlante) {
-      viewAtlante.classList.remove('active');
-      viewAtlante.classList.add('hidden');
-    }
-
-    viewMegaAree.classList.remove('hidden');
-    viewMegaAree.classList.add('active');
 
     updateMappeNavVisibility();
     syncContentViews();
-  }
 
-  function activateProgramma() {
-    if (!btnMegaAree || !btnProgramma || !viewMegaAree || !viewProgramma) return;
-    const btnAtlante = document.getElementById('btnAtlante');
-    const viewAtlante = document.getElementById('viewAtlante');
-
-    exitMegaAreaFocusMode();
-
-    try {
-      sessionStorage.setItem('chronos_active_view', 'viewProgramma');
-    } catch (_) {}
-
-    btnProgramma.classList.add('active');
-    btnMegaAree.classList.remove('active');
-    if (btnAtlante) btnAtlante.classList.remove('active');
-
-    viewMegaAree.classList.remove('active');
-    viewMegaAree.classList.add('hidden');
-    if (viewAtlante) {
-      viewAtlante.classList.remove('active');
-      viewAtlante.classList.add('hidden');
+    if (target === 'atlante') {
+      if (typeof ensureAtlanteReady === 'function') {
+        ensureAtlanteReady();
+      } else if (typeof initWorldMaps === 'function') {
+        initWorldMaps();
+      }
+      window.dispatchEvent(new Event('resize'));
     }
-
-    viewProgramma.classList.remove('hidden');
-    viewProgramma.classList.add('active');
-
-    updateMappeNavVisibility();
-    syncContentViews();
   }
-
-  updateMappeNavVisibility();
-  syncContentViews();
 
   if (btnMegaAree) {
     btnMegaAree.addEventListener('click', (e) => {
       e.preventDefault();
-      activateMegaAree();
-      setTimeout(activateMegaAree, 120);
+      setActivePathway('mega');
     });
   }
 
   if (btnProgramma) {
     btnProgramma.addEventListener('click', (e) => {
       e.preventDefault();
-      activateProgramma();
+      setActivePathway('programma');
     });
+  }
+
+  if (btnAtlante) {
+    btnAtlante.addEventListener('click', (e) => {
+      e.preventDefault();
+      setActivePathway('atlante');
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const tabParam = params.get('tab');
+  if (tabParam === 'mega' && viewMegaAree) {
+    setActivePathway('mega');
+  } else if (tabParam === 'atlante' && viewAtlante) {
+    setActivePathway('atlante');
+  } else {
+    updateMappeNavVisibility();
+    syncContentViews();
   }
 }
 
@@ -571,7 +575,8 @@ function showGlossary(key, event) {
 
 function toggleDropdown(dropdownId) {
   const activeView = document.querySelector('.view-screen.flex, .view-screen:not(.hidden)');
-  const dropdown = activeView ? activeView.querySelector(`[id="${dropdownId}"]`) : document.getElementById(dropdownId);
+  const dropdown = document.getElementById(dropdownId)
+    || (activeView ? activeView.querySelector(`[data-dropdown-key="${dropdownId}"], [id="${dropdownId}"]`) : null);
 
   if (!dropdown) return;
   const isHidden = dropdown.classList.contains('hidden');
@@ -655,6 +660,52 @@ function ensureEconomiaSubViewBackBtn(targetEl, viewId) {
   innerContainer.insertBefore(topBar, innerContainer.firstChild);
 }
 
+const loadedMegaAreas = new Set();
+const pendingMegaAreas = {};
+
+function getMegaAreaFile(viewId) {
+  if (!viewId) return null;
+  if (viewId.startsWith('view-guerre-') || viewId === 'view-guerra-glossario') return 'data/mega-aree/guerre.html';
+  if (viewId.startsWith('view-potere-')) return 'data/mega-aree/potere.html';
+  if (viewId.startsWith('view-cultura-')) return 'data/mega-aree/cultura.html';
+  if (viewId.startsWith('view-crisi-')) return 'data/mega-aree/crisi.html';
+  return 'data/mega-aree/economia.html';
+}
+
+function ensureMegaAreaLoaded(viewId) {
+  if (document.getElementById(viewId)) return Promise.resolve(true);
+  const file = getMegaAreaFile(viewId);
+  if (!file) return Promise.resolve(false);
+  if (loadedMegaAreas.has(file)) return Promise.resolve(Boolean(document.getElementById(viewId)));
+  if (pendingMegaAreas[file]) return pendingMegaAreas[file];
+
+  const container = document.getElementById('megaAreeViewsContainer');
+  if (!container) return Promise.resolve(false);
+
+  pendingMegaAreas[file] = fetch(file)
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.text();
+    })
+    .then(html => {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = html;
+      while (wrapper.firstChild) {
+        container.appendChild(wrapper.firstChild);
+      }
+      loadedMegaAreas.add(file);
+      delete pendingMegaAreas[file];
+      return Boolean(document.getElementById(viewId));
+    })
+    .catch(err => {
+      delete pendingMegaAreas[file];
+      console.error('Errore caricamento Mega Area:', file, err);
+      return false;
+    });
+
+  return pendingMegaAreas[file];
+}
+
 function showView(viewId) {
   const viewProg = document.getElementById('viewProgramma');
   const viewMega = document.getElementById('viewMegaAree');
@@ -668,17 +719,40 @@ function showView(viewId) {
     el.classList.remove('flex');
   });
 
-  const target = document.getElementById(viewId);
-  if (target) {
+  const activateTarget = (target) => {
+    if (!target) return;
     target.classList.remove('hidden');
     target.classList.add('flex');
     ensureEconomiaSubViewBackBtn(target, viewId);
     enterMegaAreaFocusMode();
     saveActiveViewState(viewId);
+    syncContentViews();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const existing = document.getElementById(viewId);
+  if (existing) {
+    activateTarget(existing);
+    return;
   }
 
+  enterMegaAreaFocusMode();
   syncContentViews();
+  ensureMegaAreaLoaded(viewId).then(ok => {
+    const loadedTarget = document.getElementById(viewId);
+    if (ok && loadedTarget) {
+      activateTarget(loadedTarget);
+    } else {
+      const container = document.getElementById('megaAreeViewsContainer');
+      if (container && !document.getElementById('megaAreaLoadError')) {
+        const msg = document.createElement('div');
+        msg.id = 'megaAreaLoadError';
+        msg.style.cssText = 'max-width:680px;margin:110px auto 40px;padding:18px 20px;border-radius:12px;border:1px solid rgba(212,175,55,0.4);background:#1a1d24;color:#f5f6f8;text-align:center;';
+        msg.textContent = 'Impossibile caricare questa sezione in locale senza server HTTP. Pubblica su Cloudflare Pages o avvia un server locale per aprire le Mega Aree.';
+        container.appendChild(msg);
+      }
+    }
+  });
 }
 
 function showHome() {
@@ -1191,4 +1265,59 @@ window.addEventListener('DOMContentLoaded', forceResetToHome);
 window.addEventListener('load', () => {
   forceResetToHome();
   setTimeout(forceResetToHome, 50);
+});
+
+/* === FOOTER E MODALI (FONTI/METODO & PERCHÉ QUESTO SITO) === */
+function vaiAView(btnId) {
+  const btn = document.getElementById(btnId);
+  if (btn) {
+    btn.click();
+  }
+}
+
+function openMetodoModal() {
+  const modal = document.getElementById('hc-metodo-modal');
+  if (!modal) return;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMetodoModal() {
+  const modal = document.getElementById('hc-metodo-modal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeMetodoModalOutside(event) {
+  if (event.target.id === 'hc-metodo-modal') {
+    closeMetodoModal();
+  }
+}
+
+function openPercheModal() {
+  const modal = document.getElementById('hc-perche-modal');
+  if (!modal) return;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePercheModal() {
+  const modal = document.getElementById('hc-perche-modal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closePercheModalOutside(event) {
+  if (event.target.id === 'hc-perche-modal') {
+    closePercheModal();
+  }
+}
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') {
+    closeMetodoModal();
+    closePercheModal();
+  }
 });

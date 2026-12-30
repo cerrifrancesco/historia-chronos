@@ -245,14 +245,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("historicalMapCanvas");
   if (!container || typeof d3 === "undefined" || typeof topojson === "undefined") return;
 
-  const width = container.clientWidth || 900;
-  const height = container.clientHeight || 460;
+  const width = Math.max(container.clientWidth || 900, 320);
+  const height = Math.max(container.clientHeight || 460, 260);
 
   d3Svg = d3.select("#historicalMapCanvas")
     .append("svg")
     .attr("width", "100%")
     .attr("height", "100%")
-    .attr("viewBox", `0 0 ${width} ${height}`);
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("display", "block");
 
   d3Projection = d3.geoNaturalEarth1()
     .scale(width / 5.4)
